@@ -35,10 +35,25 @@ pub fn run() {
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             None,
         ))
-        .invoke_handler(tauri::generate_handler![modules::list_modules])
+        .plugin(tauri_plugin_opener::init())
+        .invoke_handler(tauri::generate_handler![
+            modules::list_modules,
+            modules::notes::notes_list,
+            modules::notes::notes_add,
+            modules::notes::notes_toggle,
+            modules::notes::notes_delete,
+            modules::launcher::launcher_list,
+            modules::launcher::launcher_add,
+            modules::launcher::launcher_remove,
+            modules::launcher::launcher_open,
+            modules::clipboard::clipboard_list,
+            modules::clipboard::clipboard_paste,
+            modules::clipboard::clipboard_clear,
+        ])
         .setup(move |app| {
             use tauri_plugin_global_shortcut::GlobalShortcutExt;
             app.global_shortcut().register(hotkey)?;
+            modules::clipboard::start_watcher(app.handle().clone());
 
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&quit])?;

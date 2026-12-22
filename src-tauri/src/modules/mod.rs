@@ -1,6 +1,11 @@
 //! Each tool is a module. To add one: create a file here that exposes a
 //! `Module` descriptor, add it to `all()`, and give it a panel in `ui/modules/`.
 
+pub mod clipboard;
+pub mod launcher;
+pub mod notes;
+mod store;
+
 use serde::Serialize;
 
 #[derive(Serialize, Clone)]
