@@ -19,7 +19,7 @@ fn toggle_panel(app: &AppHandle) {
 }
 
 pub fn run() {
-    let hotkey = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::ALT), Code::Space);
+    let hotkey = Shortcut::new(Some(Modifiers::CONTROL | Modifiers::SHIFT), Code::Backquote);
 
     tauri::Builder::default()
         .plugin(
@@ -52,14 +52,17 @@ pub fn run() {
         ])
         .setup(move |app| {
             use tauri_plugin_global_shortcut::GlobalShortcutExt;
-            app.global_shortcut().register(hotkey)?;
+            // A taken hotkey must not stop the app: the tray icon still works.
+            if let Err(e) = app.global_shortcut().register(hotkey) {
+                eprintln!("Could not register hotkey Ctrl+Shift+`: {e}");
+            }
             modules::clipboard::start_watcher(app.handle().clone());
 
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&quit])?;
             TrayIconBuilder::new()
                 .icon(app.default_window_icon().unwrap().clone())
-                .tooltip("Desktop Extension (Ctrl+Alt+Space)")
+                .tooltip("Desktop Extension (Ctrl+Shift+`)")
                 .menu(&menu)
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, e| {

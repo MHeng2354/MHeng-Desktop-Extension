@@ -1,6 +1,6 @@
 # MHeng Desktop Extension
 
-A lightweight Windows tray app built with Tauri 2. Click the tray icon or press `Ctrl+Alt+Space` to open the panel.
+A lightweight Windows tray app built with Tauri 2. Click the tray icon or press ``Ctrl+Shift+` `` to open the panel.
 
 ## Status
 Step 1 done: tray icon, popup panel, global hotkey, autostart plugin and a module list. The tools themselves come next (notes, clipboard, launcher, system monitor, screenshot text, utilities), then Spotify, MCP and a phone connection.
